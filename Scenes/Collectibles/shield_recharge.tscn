@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpm7my7yfqr3o"]
+
+[ext_resource type="Texture2D" uid="uid://3yoptpv1vrsu" path="res://Assets/powerupBlue_shield.png" id="1_2bmrg"]
+[ext_resource type="Script" uid="uid://bqr6e857q8e02" path="res://Scripts/shield_recharge.gd" id="1_d1acc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d1acc"]
+radius = 18.0
+
+[node name="Shield Recharge" type="Area2D" groups=["shield_recharge"]]
+z_index = -5
+script = ExtResource("1_d1acc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_2bmrg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_d1acc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

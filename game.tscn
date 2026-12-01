@@ -1,8 +1,33 @@
-[gd_scene load_steps=4 format=3 uid="uid://b372pa0xs5mg3"]
+[gd_scene load_steps=8 format=3 uid="uid://b372pa0xs5mg3"]
 
 [ext_resource type="PackedScene" uid="uid://dtgmyudhrgeqw" path="res://Scenes/Player/player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://boy42fn3y287v" path="res://Scripts/restart_button.gd" id="3_7jktm"]
 [ext_resource type="PackedScene" uid="uid://cdf1b4e2xs7o2" path="res://Scenes/Map Stuff/asteroid.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://dpm7my7yfqr3o" path="res://Scenes/Collectibles/shield_recharge.tscn" id="4_7jktm"]
 [ext_resource type="Script" uid="uid://yg4es0ckspiw" path="res://Scripts/spawner.gd" id="4_fc0e3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fc0e3"]
+bg_color = Color(0.16463622, 0.653981, 0.83918655, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7jktm"]
+bg_color = Color(0.50528836, 0.54660547, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="Node2D" type="Node2D"]
 
@@ -11,18 +36,309 @@
 [node name="Spawner" type="Node" parent="."]
 script = ExtResource("4_fc0e3")
 
-[node name="asteroid" parent="." instance=ExtResource("3_feb5d")]
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Lives_label" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -183.0
+offset_top = 38.0
+offset_right = -42.0
+offset_bottom = 93.0
+grow_horizontal = 0
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.6117647, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "Lives: 3"
+
+[node name="Shields_label" type="Label" parent="UI"]
+offset_left = 18.0
+offset_top = 38.0
+offset_right = 319.0
+offset_bottom = 93.0
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.6, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "Shield Health: 10"
+
+[node name="DeathScreen" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/DeathScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5764706)
+
+[node name="Label" type="Label" parent="UI/DeathScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -161.5
+offset_top = -31.5
+offset_right = 161.5
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 45
+text = "YOU DIED"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/DeathScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.5
+offset_top = 76.0
+offset_right = 62.5
+offset_bottom = 107.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_fc0e3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7jktm")
+text = "Click to Restart"
+script = ExtResource("3_7jktm")
+
+[node name="Collectibles" type="Node" parent="."]
+
+[node name="Shield Recharge" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(855.9999, -1374.9999)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge17" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(1999, -656.00006)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge18" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(2557, -1420)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge19" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(-2461.9995, -1555)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge2" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(151, -572)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge3" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(755.99994, 198.99988)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge4" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(-107.99988, 699.99994)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge5" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(-2335.9998, -177.99997)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge6" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(-1623.9998, -776)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge7" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(-1018.9998, -5.0000916)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge8" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(-1882.9996, 495.99997)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge9" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(-1929, 1645.9998)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge10" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(-1217, 1047.9998)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge11" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(-612.0001, 1818.9996)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge12" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(-1476, 2319.9998)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge13" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(901.99976, 1253)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge14" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(1613.9998, 655.00006)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge15" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(2218.9995, 1426)
+scale = Vector2(2.72, 2.72)
+
+[node name="Shield Recharge16" parent="Collectibles" instance=ExtResource("4_7jktm")]
+position = Vector2(1354.9998, 1927)
+scale = Vector2(2.72, 2.72)
+
+[node name="Asteroids" type="Node" parent="."]
+
+[node name="asteroid" parent="Asteroids" instance=ExtResource("3_feb5d")]
 position = Vector2(506, -193)
 scale = Vector2(3.5200024, 3.5200024)
 
-[node name="asteroid2" parent="." instance=ExtResource("3_feb5d")]
+[node name="asteroid2" parent="Asteroids" instance=ExtResource("3_feb5d")]
 position = Vector2(-448, -475)
 scale = Vector2(3.5200024, 3.5200024)
 
-[node name="asteroid4" parent="." instance=ExtResource("3_feb5d")]
+[node name="asteroid4" parent="Asteroids" instance=ExtResource("3_feb5d")]
 position = Vector2(506, 622)
 scale = Vector2(3.5200024, 3.5200024)
 
-[node name="asteroid3" parent="." instance=ExtResource("3_feb5d")]
+[node name="asteroid3" parent="Asteroids" instance=ExtResource("3_feb5d")]
 position = Vector2(-585.00006, 440.00003)
 scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid5" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(2297, -434)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid6" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(1343, -716)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid7" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(2297, 381)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid8" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(1206, 199.00003)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid9" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(124, -1804)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid10" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-830, -2086)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid11" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(124, -989)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid12" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-967, -1171)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid13" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-1772, 29)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid14" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-2726, -253)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid15" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-1772, 844)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid16" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-2863, 662)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid17" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(913, 1690)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid18" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-41, 1408)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid19" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(913, 2505)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid20" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-178, 2323)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid21" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-1371, 1828)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid22" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-2325, 1546)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid23" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-1371, 2643)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid24" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-2462, 2461)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid25" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(2816, 1270)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid26" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(1862, 988)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid27" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(2816, 2085)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid28" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(1725, 1903)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid29" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(3023, -1864)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid30" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(2069, -2146)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid31" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(3023, -1049)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid32" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(1932, -1231)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid33" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-1842, -1864)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid34" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-2796, -2146)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid35" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-1842, -1049)
+scale = Vector2(3.5200024, 3.5200024)
+
+[node name="asteroid36" parent="Asteroids" instance=ExtResource("3_feb5d")]
+position = Vector2(-2933, -1231)
+scale = Vector2(3.5200024, 3.5200024)
+
+[connection signal="pressed" from="UI/DeathScreen/RestartButton" to="Player" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="UI/DeathScreen/RestartButton" to="UI/DeathScreen/RestartButton" method="_on_pressed"]

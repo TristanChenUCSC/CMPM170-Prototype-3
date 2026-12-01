@@ -1,7 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://dtgmyudhrgeqw"]
+[gd_scene load_steps=6 format=3 uid="uid://dtgmyudhrgeqw"]
 
 [ext_resource type="Script" uid="uid://du5io5q4e5ssu" path="res://Scripts/player.gd" id="1_uvnfx"]
 [ext_resource type="Texture2D" uid="uid://jc654408ql81" path="res://Assets/playerShip1_red.png" id="2_a3d8c"]
+[ext_resource type="PackedScene" uid="uid://bhj00xux0ga7d" path="res://Scenes/Player/shield.tscn" id="3_xpcdj"]
+[ext_resource type="Script" uid="uid://ekyeuyh1ds3s" path="res://Scripts/shield.gd" id="4_mtuoh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a3d8c"]
 size = Vector2(99, 78)
@@ -18,4 +20,12 @@ position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_a3d8c")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(0.8, 0.8)
+zoom = Vector2(0.7, 0.7)
+
+[node name="Shield" parent="." instance=ExtResource("3_xpcdj")]
+visible = false
+position = Vector2(0, -80)
+scale = Vector2(2.2800019, 2.2800019)
+script = ExtResource("4_mtuoh")
+
+[connection signal="shield_broken" from="Shield" to="." method="_on_shield_shield_broken"]

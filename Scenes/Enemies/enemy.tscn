@@ -17,3 +17,13 @@ texture = ExtResource("1_613su")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.375, 1)
 shape = SubResource("RectangleShape2D_613su")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -27.0
+offset_top = -101.0
+offset_right = 30.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.99999994, 0.22953579, 0.17418489, 1)
+theme_override_font_sizes/font_size = 40
+text = "3"
+horizontal_alignment = 1
